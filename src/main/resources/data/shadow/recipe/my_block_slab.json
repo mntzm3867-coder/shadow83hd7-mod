@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "shadow:my_block"
+    }
+  },
+  "result": {
+    "id": "shadow:my_block_slab",
+    "count": 6
+  }
+}

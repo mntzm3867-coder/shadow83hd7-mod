@@ -1,0 +1,19 @@
+{
+  "recipes": [
+    {
+      "input": "minecraft:carrot",
+      "output": "minecraft:orange_dye",
+      "count": 1
+    },
+    {
+      "input": "minecraft:bread",
+      "output": "minecraft:cookie",
+      "count": 3
+    },
+    {
+      "input": "minecraft:beetroot",
+      "output": "minecraft:red_dye",
+      "count": 2
+    }
+  ]
+}

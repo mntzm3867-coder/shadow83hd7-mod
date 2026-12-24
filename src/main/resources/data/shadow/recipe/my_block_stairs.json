@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "shadow:my_block"
+    }
+  },
+  "result": {
+    "id": "shadow:my_block_stairs",
+    "count": 4
+  }
+}

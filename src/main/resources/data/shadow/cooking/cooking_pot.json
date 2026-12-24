@@ -1,0 +1,25 @@
+{
+  "recipes": [
+    {
+      "inputs": [
+        "minecraft:beetroot",
+        "minecraft:carrot",
+        "minecraft:potato",
+        "minecraft:bowl"
+      ],
+      "output": "minecraft:mushroom_stew",
+      "count": 1,
+      "minutes": 2
+    },
+    {
+      "inputs": [
+        "minecraft:sweet_berries",
+        "minecraft:sugar",
+        "minecraft:glass_bottle"
+      ],
+      "output": "minecraft:honey_bottle",
+      "count": 1,
+      "minutes": 3
+    }
+  ]
+}

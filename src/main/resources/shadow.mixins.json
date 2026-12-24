@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.example.shadow.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "TweakEnderEyeBaseMixin",
+    "TweakEnderEyeStackMixin",
+    "TweakEnderEyeDurMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

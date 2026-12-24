@@ -1,0 +1,74 @@
+{
+	"schemaVersion": 1,
+	"id": "shadow",
+	"version": "${version}",
+	"name": "ملك ظل",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.example.shadow.MyBlock",
+			"com.example.shadow.MyItem",
+			"com.example.shadow.Jjj",
+			"com.example.shadow.MyFood",
+			"com.example.shadow.Feature",
+			"com.example.shadow.TweakEnderEye",
+			"com.example.shadow.DreamRealm",
+			"com.example.shadow.Castle",
+			"com.example.shadow.Title",
+			"com.example.shadow.Hud",
+			"com.example.shadow.Machine",
+			"com.example.shadow.Config",
+			"com.example.shadow.MyCar",
+			"com.example.shadow.MyPet",
+			"com.example.shadow.Alloy",
+			"com.example.shadow.HangingLamp",
+			"com.example.shadow.BossSigil",
+			"com.example.shadow.StormSpear",
+			"com.example.shadow.CookingPot",
+			"com.example.shadow.BrewBarrel",
+			"com.example.shadow.CuttingBoard",
+			"com.example.shadow.Commands"
+		],
+		"client": [
+			"com.example.shadow.client.MyBlockClient",
+			"com.example.shadow.client.MyItemClient",
+			"com.example.shadow.client.JjjClient",
+			"com.example.shadow.client.MyFoodClient",
+			"com.example.shadow.client.FeatureClient",
+			"com.example.shadow.client.TweakEnderEyeClient",
+			"com.example.shadow.client.DreamRealmClient",
+			"com.example.shadow.client.CastleClient",
+			"com.example.shadow.client.TitleClient",
+			"com.example.shadow.client.HudClient",
+			"com.example.shadow.client.MachineClient",
+			"com.example.shadow.client.ConfigClient",
+			"com.example.shadow.client.MyCarClient",
+			"com.example.shadow.client.MyPetClient",
+			"com.example.shadow.client.AlloyClient",
+			"com.example.shadow.client.HangingLampClient",
+			"com.example.shadow.client.BossSigilClient",
+			"com.example.shadow.client.StormSpearClient",
+			"com.example.shadow.client.CookingPotClient",
+			"com.example.shadow.client.BrewBarrelClient",
+			"com.example.shadow.client.CuttingBoardClient",
+			"com.example.shadow.client.CommandsClient"
+		]
+	},
+	"mixins": [
+		"shadow.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XX",
+    "XX"
+  ],
+  "key": {
+    "X": {
+      "item": "shadow:alloy_ingot_1"
+    }
+  },
+  "result": {
+    "id": "shadow:alloy_ingot_2",
+    "count": 1
+  }
+}

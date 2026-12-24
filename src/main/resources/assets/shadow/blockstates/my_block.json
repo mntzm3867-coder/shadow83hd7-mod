@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "shadow:block/my_block"
+    }
+  }
+}

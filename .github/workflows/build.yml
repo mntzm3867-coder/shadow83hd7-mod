@@ -1,0 +1,56 @@
+# يبني المود تلقائياً عند كل push وينشئ Release يضم ملف jar الجاهز
+name: Build Mod
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: microsoft
+          java-version: '25'
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build with Gradle
+        run: ./gradlew build --stacktrace
+
+      - name: Upload JAR artifact (backup)
+        uses: actions/upload-artifact@v4
+        with:
+          name: jar-${{ github.run_number }}
+          if-no-files-found: ignore
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-dev.jar
+
+      - name: Publish release with JAR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0"
+          FILES=$(ls build/libs/*.jar 2>/dev/null | grep -v -- '-sources' | grep -v -- '-dev' || true)
+          if [ -z "$FILES" ]; then
+            echo "No distributable JAR found in build/libs:"
+            ls -la build/libs || true
+            exit 1
+          fi
+          if [ -z "$TAG" ]; then
+            echo "TAG is empty — refusing to publish a release with a blank tag name"
+            exit 1
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release delete "$TAG" --yes --cleanup-tag || true
+          fi
+          gh release create "$TAG" $FILES --target "$GITHUB_SHA" --title $'ملك ظل v1.0.0' --notes $'بناء تلقائي للمود ملك ظل (mod id: shadow)\n\nضع ملف الـ jar داخل مجلد mods مع تثبيت Fabric Loader و Fabric API.\nPlace the JAR in your mods folder with Fabric Loader and Fabric API installed.'
